@@ -5,8 +5,9 @@ def afficher_menu():
     print("1. Ajouter")
     print("2. Afficher")
     print("3. Rechercher")
-    print("4. Supprimer")
-    print("5. Quitter")
+    print("4. Modifier")
+    print("5. Supprimer")
+    print("6. Quitter")
 
 
 def ajouter():
@@ -54,6 +55,25 @@ def supprimer():
         print("Tache supprimee.")
     else:
         print("Suppression annulee.")
+def modifier():
+    if len(taches) == 0:
+        print("Aucune tache a modifier.")
+        return
+    afficher()
+    saisie = input("Numero de la tache a modifier : ").strip()
+    if not saisie.isdigit():
+        print("Numero invalide.")
+        return
+    numero = int(saisie)
+    if numero < 1 or numero > len(taches):
+        print("Ce numero n'existe pas.")
+        return
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if nouveau_titre == "":
+        print("Le titre ne peut pas etre vide.")
+        return
+    taches[numero - 1] = nouveau_titre
+    print("Tache modifiee.")
 
 def main():
     while True:
@@ -66,8 +86,10 @@ def main():
         elif choix == "3":
             rechercher()
         elif choix == "4":
-            supprimer()
+            modifier()
         elif choix == "5":
+            supprimer()
+        elif choix == "6":
             print("Au revoir.")
             break
 
